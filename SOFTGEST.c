@@ -89,13 +89,8 @@ int main(){
     int qtdarroz = 0, qtdcalulu = 0, qtdFUnge = 0, qtdsandes = 0;
     //variaveis produtos de bebida
     int qtdrefri = 0, qtdsumo = 0, qtdagua = 0;
-    //variáveis de selecao
-    int sel[7];
-    int selprod, confirmar;
-
-    for(int i = 0; i < 7;i++){
-        sel[i] == 0;
-    }
+    //variáveis de quantidade
+    int quantidadeprodcomd = 0, quantidadeprodbebd = 0;
 
     do{
         system("clear");
@@ -112,9 +107,18 @@ int main(){
                         system("clear");
                         PainelPrincipal_Menu_Comida();
                         scanf("%d",&rcp1);
-                        if(rcp1 == 1){
+
+                        if (rcp1 >= 1 && rcp1 < 5 && quantidadeprodcomd >= 3){
+                            system("clear");
+                            PainelPrincipal_Menu_Comida();
+                            printf("Limite Máximo de Comida 3!\n");
+                            printf("\nCarregar Enter...\n");
+                            getchar(); getchar();
+
+                        }else if(rcp1 == 1){
                             totalcarrinho = totalcarrinho + 1200;
                             qtdFUnge = qtdFUnge + 1;
+                            quantidadeprodcomd = quantidadeprodcomd + 1;
                             printf("\nFunje com feijão adicionadp!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -122,6 +126,7 @@ int main(){
                         }else if(rcp1 == 2){
                             totalcarrinho = totalcarrinho + 1800;
                             qtdarroz = qtdarroz + 1;
+                            quantidadeprodcomd = quantidadeprodcomd + 1;
                             printf("\nArroz com frango adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -129,6 +134,7 @@ int main(){
                         }else if(rcp1 == 3){
                             totalcarrinho = totalcarrinho + 1800;
                             qtdcalulu = qtdcalulu + 1;
+                            quantidadeprodcomd = quantidadeprodcomd + 1;
                             printf("\nCalulu de peixe adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -136,6 +142,7 @@ int main(){
                         }else if(rcp1 == 4){
                             totalcarrinho = totalcarrinho + 1800;
                             qtdsandes = qtdsandes + 1;                    
+                            quantidadeprodcomd = quantidadeprodcomd + 1;
                             printf("\nSandes Mista adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -156,23 +163,33 @@ int main(){
                         PainelPrincipal_Menu_bebida();
                         scanf("%d",&rcp2);
 
-                        if(rcp2 == 1){
+                        if (rcp2 >= 1 && rcp2 < 4 && quantidadeprodbebd >= 3){
+                            system("clear");
+                            PainelPrincipal_Menu_bebida();
+                            printf("Limite Máximo de bebida 3!\n");
+                            printf("\nCarregar Enter...\n");
+                            getchar(); getchar();
+
+                        }else if(rcp2 == 1){
                             totalcarrinho = totalcarrinho + 1800;
-                            qtdsumo = qtdsumo + 1;                            
+                            qtdsumo = qtdsumo + 1;                 
+                            quantidadeprodbebd = quantidadeprodbebd + 1;           
                             printf("\nSumo adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp2 == 2){
                             totalcarrinho = totalcarrinho + 200;
-                            qtdagua = qtdagua + 1;                            
+                            qtdagua = qtdagua + 1;              
+                            quantidadeprodbebd = quantidadeprodbebd + 1;              
                             printf("\nÁgua adicionada!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp2 == 3){
                             totalcarrinho = totalcarrinho + 500;
-                            qtdrefri = qtdrefri + 1;                            
+                            qtdrefri = qtdrefri + 1;            
+                            quantidadeprodbebd = quantidadeprodbebd + 1;                
                             printf("\nRefrigerante adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -181,6 +198,7 @@ int main(){
                             printf("\nProducto Inexistente!!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
+
                         }else if(rcp2 > 4){
                             printf("\nProducto Inexistente!!\n");
                             printf("\nCarregar Enter...\n");
