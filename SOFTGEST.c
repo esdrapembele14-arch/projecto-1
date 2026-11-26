@@ -91,6 +91,7 @@ int main(){
     int qtdrefri = 0, qtdsumo = 0, qtdagua = 0;
     //variáveis de quantidade
     int quantidadeprodcomd = 0, quantidadeprodbebd = 0;
+    int totalpag = 0;
 
     do{
         system("clear");
@@ -107,7 +108,7 @@ int main(){
                         system("clear");
                         PainelPrincipal_Menu_Comida();
                         scanf("%d",&rcp1);
-
+ 
                         if (rcp1 >= 1 && rcp1 < 5 && quantidadeprodcomd >= 3){
                             system("clear");
                             PainelPrincipal_Menu_Comida();
@@ -116,33 +117,33 @@ int main(){
                             getchar(); getchar();
 
                         }else if(rcp1 == 1){
-                            totalcarrinho = totalcarrinho + 1200;
                             qtdFUnge = qtdFUnge + 1;
                             quantidadeprodcomd = quantidadeprodcomd + 1;
-                            printf("\nFunje com feijão adicionadp!\n");
+                            totalpag = (totalpag + 1200)*qtdFUnge;                            
+                            printf("\nFunje com feijão adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp1 == 2){
-                            totalcarrinho = totalcarrinho + 1800;
                             qtdarroz = qtdarroz + 1;
                             quantidadeprodcomd = quantidadeprodcomd + 1;
+                            totalpag = (totalpag + 1800)*qtdarroz;                            
                             printf("\nArroz com frango adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp1 == 3){
-                            totalcarrinho = totalcarrinho + 1800;
                             qtdcalulu = qtdcalulu + 1;
                             quantidadeprodcomd = quantidadeprodcomd + 1;
+                            totalpag = (totalpag + 2000)*qtdcalulu;              
                             printf("\nCalulu de peixe adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp1 == 4){
-                            totalcarrinho = totalcarrinho + 1800;
                             qtdsandes = qtdsandes + 1;                    
                             quantidadeprodcomd = quantidadeprodcomd + 1;
+                            totalpag = (totalpag + 800)*qtdsandes;
                             printf("\nSandes Mista adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -171,25 +172,25 @@ int main(){
                             getchar(); getchar();
 
                         }else if(rcp2 == 1){
-                            totalcarrinho = totalcarrinho + 1800;
                             qtdsumo = qtdsumo + 1;                 
-                            quantidadeprodbebd = quantidadeprodbebd + 1;           
+                            quantidadeprodbebd = quantidadeprodbebd + 1;
+                            totalpag = (totalpag + 400)*qtdsumo;           
                             printf("\nSumo adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp2 == 2){
-                            totalcarrinho = totalcarrinho + 200;
                             qtdagua = qtdagua + 1;              
-                            quantidadeprodbebd = quantidadeprodbebd + 1;              
+                            quantidadeprodbebd = quantidadeprodbebd + 1;
+                            totalpag = (totalpag + 200)*qtdagua;              
                             printf("\nÁgua adicionada!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
 
                         }else if(rcp2 == 3){
-                            totalcarrinho = totalcarrinho + 500;
                             qtdrefri = qtdrefri + 1;            
                             quantidadeprodbebd = quantidadeprodbebd + 1;                
+                            totalpag = (totalpag + 500)*qtdrefri;                            
                             printf("\nRefrigerante adicionado!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
@@ -198,6 +199,7 @@ int main(){
                             printf("\nProducto Inexistente!!\n");
                             printf("\nCarregar Enter...\n");
                             getchar(); getchar();
+
 
                         }else if(rcp2 > 4){
                             printf("\nProducto Inexistente!!\n");
@@ -217,9 +219,10 @@ int main(){
                 printf("\n=     F A C T U R A:                            =");
                 printf("\n=-----------------------------------------------=");
                 printf("\n=                                               =");
-                if (totalcarrinho == 0){
-                    printf("\n= Carrinho vazio!!.                             =");
-                }else{
+                if (totalpag == 0){
+                    printf("\n= Carrinho vazio!!                              =");
+                }
+                else{
                     //ABA DAS COMIDAS
                     if (qtdFUnge > 0){
                         printf("\n=  Funge com feijão  X  %dundds = %.0f kz        =", qtdFUnge, qtdFUnge * 1200.0);
@@ -231,27 +234,33 @@ int main(){
                     if (qtdcalulu > 0){
                         printf("\n=  Calulu de Peixe   X  %dundds = %.0f kz        =", qtdcalulu, qtdcalulu * 2000.0);
                     }
-                    if (qtdsandes > 0) printf("\n=  Sandes Mista      X  %dundds = %.0f  kz        =", qtdsandes, qtdsandes * 800.0);
+                    if (qtdsandes > 0){
+                        printf("\n=  Sandes Mista      X  %dundds = %.0f  kz        =", qtdsandes, qtdsandes * 800.0);
+                    }
                     //ABA DAS BEBIDAS
-                    if (qtdsumo > 0) printf("\n=  Sumo              X  %dundds = %.0f  kz        =", qtdsumo, qtdsumo * 400.0);
-                
-                    if (qtdagua > 0) printf("\n=  Água              X  %dundds = %.0f  kz        =", qtdagua, qtdagua * 200.0);
-                 
-                    if (qtdrefri > 0) printf("\n=  Refrigerante      X  %dundds = %.0f  kz        =", qtdrefri, qtdrefri * 500.0);
+                    if (qtdsumo > 0){
+                        printf("\n=  Sumo              X  %dundds = %.0f  kz        =", qtdsumo, qtdsumo * 400.0);
+                    }
+                    if (qtdagua > 0){
+                        printf("\n=  Água              X  %dundds = %.0f  kz        =", qtdagua, qtdagua * 200.0);
+                    }
+                    if (qtdrefri > 0){
+                        printf("\n=  Refrigerante      X  %dundds = %.0f  kz        =", qtdrefri, qtdrefri * 500.0);
+                    }
                 }
 
+                printf("\n=                                               =");
                 printf("\n=  2- remover                                   =");
                 printf("\n=  3- Voltar                                    =");
-                printf("\n=                                               =");
+                printf("\n=                       TOTAL a PAGAR: %d kz     =",totalpag);
                 printf("\n------------------------------------------------\n");
                 printf(": ");
                 scanf("%d",&rp2);
-                if (rp2 == 2) {
-                    if (totalcarrinho == 0) {
+                if (rp2 == 2 && totalpag == 0) {
                         printf("\nAdicione algo ao carrinho primeiro!");
                         printf("\nCarregar Enter...\n");
                         getchar(); getchar();
-                    }
+                }else{
                 }
             }while(rp2 != 3);
         }       
