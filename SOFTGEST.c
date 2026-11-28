@@ -227,18 +227,19 @@ int main(){
                     }
                 }
 
-                printf("\n=                                               =");
-                printf("\n=  2- remover                                   =");
-                printf("\n=  3- Voltar                                    =");
+                printf("\n=                                                =");
+                printf("\n=  1- remover                                    =");
+                printf("\n=  2- pagar                                      =");
+                printf("\n=  3- Voltar                                     =");
                 printf("\n=                       TOTAL a PAGAR: %d kz     =",totalpag);
                 printf("\n------------------------------------------------\n");
                 printf(": ");
                 scanf("%d",&rp2);
-                if (rp2 == 2 && totalpag == 0) {
+                if (rp2 == 1 && totalpag == 0) {
                         printf("\nAdicione algo ao carrinho primeiro!");
                         printf("\nCarregar Enter...\n");
                         getchar(); getchar();
-                }else if(rp2 == 2 && totalpag > 0){
+                }else if(rp2 == 1 && totalpag > 0){
                     do{
                         system("cls || clear");
                         printf("\n=-----------------------------------------------=");
@@ -338,8 +339,15 @@ int main(){
                             getchar(); getchar();
                         }                  
                     }while(itemRemover != 0 && totalpag > 0);
+                }else if(rp2 == 2 && totalpag == 0){
+                    printf("Não há nada no carrinho!");
+                    printf("\nCarregar Enter...\n");
+                    getchar(); getchar();
+                }else if(rp2 == 2 && totalpag > 0){
+                    printf("Em desevolvimento!");
+                    printf("\nCarregar Enter...\n");
+                    getchar(); getchar();
                 }
-                
             }while(rp2 != 3);
         }       
     }while(respo != 3);
