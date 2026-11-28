@@ -60,7 +60,8 @@ void PainelPrincipal(){
     printf("\n=                                     =");
     printf("\n=    1- M E N U                       =");
     printf("\n=    2- F A T U R A                   =");
-    printf("\n=    3- S A I R                       =");
+    printf("\n=    3- S T O C K                     =");
+    printf("\n=    4- S A I R                       =");
     printf("\n=                                     =");
     printf("\n---------------------------------------\n");
     printf(": ");
@@ -78,6 +79,9 @@ int main(){
     //variáveis de quantidade
     int quantidadeprodcomd = 0, quantidadeprodbebd = 0;
     int totalpag = 0;
+    //STOCK DISPONÍVEL NA CANTINA
+    int stockFunge = 5, stockArroz = 5, stockCalulu = 3, stockSandes = 10;
+    int stockSumo = 8, stockAgua = 12, stockRefri = 6;
 
     do{
         system("cls || clear");
@@ -91,49 +95,67 @@ int main(){
                 scanf("%d",&rp1);
                 if(rp1 == 1){
                     do{
+                        //MENU COMIDA
                         system("cls || clear");
                         PainelPrincipal_Menu_Comida();
                         scanf("%d",&rcp1);
- 
-                        if (rcp1 >= 1 && rcp1 < 5 && quantidadeprodcomd >= 3){
-                            system("cls || clear");
-                            PainelPrincipal_Menu_Comida();
-                            printf("Limite Máximo de Comida 3!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
 
-                        }else if(rcp1 == 1){
-                            qtdFUnge += 1;
-                            quantidadeprodcomd += 1;
-                            totalpag += 1200;                            
-                            printf("\nFunje com feijão adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                        if(rcp1 == 1){
+                            if (stockFunge > 0){
+                                qtdFUnge += 1;
+                                stockFunge -= 1;
+                                quantidadeprodcomd += 1;
+                                totalpag += 1200;                            
+                                printf("\nFunje com feijão adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            } else {
+                                printf("\nO Funje com feijão acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp1 == 2){
-                            qtdarroz += 1;
-                            quantidadeprodcomd += 1;
-                            totalpag += 1800;                            
-                            printf("\nArroz com frango adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                            if(stockArroz > 0){
+                               qtdarroz += 1;
+                               stockArroz -= 1;
+                               quantidadeprodcomd += 1;
+                               totalpag += 1800;                            
+                                printf("\nArroz com frango adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            } else {
+                                printf("\nO Arroz com frango acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp1 == 3){
-                            qtdcalulu += 1;
-                            quantidadeprodcomd += 1;
-                            totalpag += 2000;              
-                            printf("\nCalulu de peixe adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                            if(stockCalulu > 0){
+                                qtdcalulu += 1;
+                                stockCalulu -= 1;
+                                quantidadeprodcomd += 1;
+                                totalpag += 2000;              
+                                printf("\nCalulu de peixe adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }else {
+                                printf("\nO Calulu de peixe acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp1 == 4){
-                            qtdsandes += 1;                    
-                            quantidadeprodcomd += 1;
-                            totalpag += 800;
-                            printf("\nSandes Mista adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                            if(stockSandes > 0){
+                                qtdsandes += 1;         
+                                stockSandes -= 1;           
+                                quantidadeprodcomd += 1;
+                                totalpag += 800;
+                                printf("\nSandes Mista adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }else {
+                                printf("\nA Sandes Mista acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp1 < 1 && rcp1){
                             printf("\nProducto Inexistente!!\n");
                             printf("\nCarregar Enter...\n");
@@ -146,37 +168,50 @@ int main(){
                         PainelPrincipal_Menu_bebida();
                         scanf("%d",&rcp2);
 
-                        if (rcp2 >= 1 && rcp2 < 4 && quantidadeprodbebd >= 3){
-                            system("cls || clear");
-                            PainelPrincipal_Menu_bebida();
-                            printf("Limite Máximo de bebida 3!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
 
-                        }else if(rcp2 == 1){
-                            qtdsumo += 1;                 
-                            quantidadeprodbebd += 1;
-                            totalpag += 400;           
-                            printf("\nSumo adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                        if (rcp2 == 1){
+                            if(stockSumo > 0){
+                                qtdsumo += 1;
+                                stockSumo -= 1;                 
+                                quantidadeprodbebd += 1;
+                                totalpag += 400;           
+                                printf("\nSumo adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }else {
+                                printf("\nO Sumo Acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp2 == 2){
-                            qtdagua += 1;              
-                            quantidadeprodbebd += 1;
-                            totalpag += 200;              
-                            printf("\nÁgua adicionada!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
+                            if(stockAgua > 0){
+                                qtdagua += 1; 
+                                stockAgua -= 1;             
+                                quantidadeprodbebd += 1;
+                                totalpag += 200;              
+                                printf("\nÁgua adicionada!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }else{
+                                printf("\nA Água acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
 
                         }else if(rcp2 == 3){
-                            qtdrefri += 1;            
-                            quantidadeprodbebd += 1;                
-                            totalpag += 500;                            
-                            printf("\nRefrigerante adicionado!\n");
-                            printf("\nCarregar Enter...\n");
-                            getchar(); getchar();
-
+                            if(stockRefri > 0){
+                                qtdrefri += 1;            
+                                stockRefri -= 1;
+                                quantidadeprodbebd += 1;                
+                                totalpag += 500;                            
+                                printf("\nRefrigerante adicionado!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }else{
+                                printf("\nO Refrigerante acabou!\n");
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
                         }else if(rcp2 < 1 && rcp2 > 4){
                             printf("\nProducto Inexistente!!\n");
                             printf("\nCarregar Enter...\n");
@@ -290,41 +325,48 @@ int main(){
                         if (itemRemover == 1 && qtdFUnge > 0) {
                             qtdFUnge--;
                             quantidadeprodcomd--;
+                            stockFunge += 1; 
                             totalpag -= 1200;
                             printf("\n1 Funje com feijão removido!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 2 && qtdarroz > 0) {
                             qtdarroz--;
+                            stockArroz += 1;
                             quantidadeprodcomd--;
                             totalpag -= 1800;
                             printf("\n1 Arroz com frango removido!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 3 && qtdcalulu > 0) {
                             qtdcalulu--;
+                            stockCalulu += 1;
                             quantidadeprodcomd--;
                             totalpag -= 2000;
                             printf("\n1 Calulu de peixe removido!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 4 && qtdsandes > 0) {
                             qtdsandes--;
+                            stockSandes += 1;
                             quantidadeprodcomd--;
                             totalpag -= 800;
                             printf("\n1 Sandes Mista removida!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 5 && qtdsumo > 0) {
                             qtdsumo--;
+                            stockSumo += 1;
                             quantidadeprodbebd--;
                             totalpag -= 400;
                             printf("\n1 Sumo removido!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 6 && qtdagua > 0) {
                             qtdagua--;
+                            stockAgua += 1;
                             quantidadeprodbebd--;
                             totalpag -= 200;
                             printf("\n1 Água removida!\n");
                             getchar(); getchar();
                         } else if (itemRemover == 7 && qtdrefri > 0) {
                             qtdrefri--;
+                            stockRefri += 1;
                             quantidadeprodbebd--;
                             totalpag -= 500;
                             printf("\n1 Refrigerante removido!\n");
@@ -349,8 +391,32 @@ int main(){
                     getchar(); getchar();
                 }
             }while(rp2 != 3);
+        }
+        else if (respo == 3){
+//            system("cls || clear");
+            //Painel Stock Disponível
+            int a;
+            do{
+                printf("\n-----------------------------------------------------");
+                printf("\n=          S T O C K   D I S P O N Í V E L          =");
+                printf("\n=---------------------------------------------------=");
+                printf("\n=  COMIDAS:                                         =");
+                printf("\n=    Funge com feijão : %2d undds                    =", stockFunge);
+                printf("\n=    Arroz com frango : %2d undds                    =", stockArroz);
+                printf("\n=    Calulu de peixe  : %2d undds                    =", stockCalulu);
+                printf("\n=    Sandes Mista     : %2d undds                    =", stockSandes);
+                printf("\n=---------------------------------------------------=");
+                printf("\n=  BEBIDAS:                                         =");
+                printf("\n=    Sumo             : %2d undds                    =", stockSumo);
+                printf("\n=    Água             : %2d undds                    =", stockAgua);
+                printf("\n=    Refrigerante     : %2d undds                    =", stockRefri);
+                printf("\n-----------------------------------------------------\n");
+                printf("\n: ");
+                scanf("%d", &a);
+            }while(a != 0);
         }       
-    }while(respo != 3);
+
+    }while(respo != 4);
     system("cls || clear");
     printf("Tchau!!\n");
     
