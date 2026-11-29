@@ -82,6 +82,8 @@ int main(){
     //STOCK DISPONÍVEL NA CANTINA
     int stockFunge = 5, stockArroz = 5, stockCalulu = 3, stockSandes = 10;
     int stockSumo = 8, stockAgua = 12, stockRefri = 6;
+    int a;
+    int metodopag,tipoCliente,desconto = 0,valorFinal = 0,troco = 0,valorEntregue = 0;
 
     do{
         system("cls || clear");
@@ -238,35 +240,35 @@ int main(){
                 else{
                     //ABA DAS COMIDAS
                     if (qtdFUnge > 0){
-                        printf("\n=  Funge com feijão  X  %dundds = %.0f kz        =", qtdFUnge, qtdFUnge * 1200.0);
+                        printf("\n=  Funge com feijão  X  %-1dundds = %-6.0f kz      =", qtdFUnge, qtdFUnge * 1200.0);
                     }
 
                     if (qtdarroz > 0){
-                        printf("\n=  Arroz com frango  X  %dundds = %.0f kz        =", qtdarroz, qtdarroz * 1800.0);
+                        printf("\n=  Arroz com frango  X  %-1dundds = %-6.0f kz      =", qtdarroz, qtdarroz * 1800.0);
                     }
                     if (qtdcalulu > 0){
-                        printf("\n=  Calulu de Peixe   X  %dundds = %.0f kz        =", qtdcalulu, qtdcalulu * 2000.0);
+                        printf("\n=  Calulu de Peixe   X  %-1dundds = %-6.0f kz      =", qtdcalulu, qtdcalulu * 2000.0);
                     }
                     if (qtdsandes > 0){
-                        printf("\n=  Sandes Mista      X  %dundds = %.0f  kz        =", qtdsandes, qtdsandes * 800.0);
+                        printf("\n=  Sandes Mista      X  %-1dundds = %-6.0f kz      =", qtdsandes, qtdsandes * 800.0);
                     }
                     //ABA DAS BEBIDAS
                     if (qtdsumo > 0){
-                        printf("\n=  Sumo              X  %dundds = %.0f  kz        =", qtdsumo, qtdsumo * 400.0);
+                        printf("\n=  Sumo              X  %-1dundds = %-6.0f kz      =", qtdsumo, qtdsumo * 400.0);
                     }
                     if (qtdagua > 0){
-                        printf("\n=  Água              X  %dundds = %.0f  kz        =", qtdagua, qtdagua * 200.0);
+                        printf("\n=  Água              X  %-1dundds = %-6.0f kz      =", qtdagua, qtdagua * 200.0);
                     }
                     if (qtdrefri > 0){
-                        printf("\n=  Refrigerante      X  %dundds = %.0f  kz        =", qtdrefri, qtdrefri * 500.0);
+                        printf("\n=  Refrigerante      X  %-1dundds = %-6.0f kz      =", qtdrefri, qtdrefri * 500.0);
                     }
                 }
 
-                printf("\n=                                                =");
-                printf("\n=  1- remover                                    =");
-                printf("\n=  2- pagar                                      =");
-                printf("\n=  3- Voltar                                     =");
-                printf("\n=                       TOTAL a PAGAR: %d kz     =",totalpag);
+                printf("\n=                                               =");
+                printf("\n=  1- remover                                   =");
+                printf("\n=  2- pagar                                     =");
+                printf("\n=  3- Voltar                                    =");
+                printf("\n=                    TOTAL a PAGAR: %-4d kz     =",totalpag);
                 printf("\n------------------------------------------------\n");
                 printf(": ");
                 scanf("%d",&rp2);
@@ -287,36 +289,35 @@ int main(){
                         else{
                             //ABA DAS COMIDAS
                             if (qtdFUnge > 0){
-                                printf("\n=  Funge com feijão  X  %dundds = %.0f kz        =", qtdFUnge, qtdFUnge * 1200.0);
+                                printf("\n=  Funge com feijão  X  %-1dundds = %-4.0f kz        =", qtdFUnge, qtdFUnge * 1200.0);
                             }
 
                             if (qtdarroz > 0){
-                                printf("\n=  Arroz com frango  X  %dundds = %.0f kz        =", qtdarroz, qtdarroz * 1800.0);
+                                printf("\n=  Arroz com frango  X  %-1dundds = %-4.0f kz        =", qtdarroz, qtdarroz * 1800.0);
                             }
                             if (qtdcalulu > 0){
-                                printf("\n=  Calulu de Peixe   X  %dundds = %.0f kz        =", qtdcalulu, qtdcalulu * 2000.0);
+                                printf("\n=  Calulu de Peixe   X  %-1dundds = %-4.0f kz        =", qtdcalulu, qtdcalulu * 2000.0);
                             }
                             if (qtdsandes > 0){
-                                printf("\n=  Sandes Mista      X  %dundds = %.0f  kz        =", qtdsandes, qtdsandes * 800.0);
+                                printf("\n=  Sandes Mista      X  %-1dundds = %-4.0f kz        =", qtdsandes, qtdsandes * 800.0);
                             }
                             //ABA DAS BEBIDAS
                             if (qtdsumo > 0){
-                                printf("\n=  Sumo              X  %dundds = %.0f  kz        =", qtdsumo, qtdsumo * 400.0);
+                                printf("\n=  Sumo              X  %-1dundds = %-4.0f kz        =", qtdsumo, qtdsumo * 400.0);
                             }
                             if (qtdagua > 0){
-                                printf("\n=  Água              X  %dundds = %.0f  kz        =", qtdagua, qtdagua * 200.0);
+                                printf("\n=  Água              X  %-1dundds = %-4.0f kz        =", qtdagua, qtdagua * 200.0);
                             }
                             if (qtdrefri > 0){
-                                printf("\n=  Refrigerante      X  %dundds = %.0f  kz        =", qtdrefri, qtdrefri * 500.0);
+                                printf("\n=  Refrigerante      X  %-1dundds = %-4.0f kz        =", qtdrefri, qtdrefri * 500.0);
                             }
                         }
 
                         printf("\n=                                               =");
                         printf("\n=                                               =");
                         printf("\n=  0- Voltar                                    =");
-                        printf("\n=                       TOTAL a PAGAR: %d kz     =",totalpag);
+                        printf("\n=                    TOTAL a PAGAR: %-4d kz     =",totalpag);
                         printf("\n------------------------------------------------\n");
-                        printf("\n                                                 ");
                         printf("\nQual item deseja remover (1 unidade)?");
                         printf("\n1- Funje (%d) | 2- Arroz (%d) | 3- Calulu (%d) | 4- Sandes (%d)", qtdFUnge, qtdarroz, qtdcalulu, qtdsandes);
                         printf("\n5- Sumo (%d)  | 6- Água (%d)  | 7- Refri (%d)  | \n: ", qtdsumo, qtdagua, qtdrefri);
@@ -386,16 +387,122 @@ int main(){
                     printf("\nCarregar Enter...\n");
                     getchar(); getchar();
                 }else if(rp2 == 2 && totalpag > 0){
-                    printf("Em desevolvimento!");
-                    printf("\nCarregar Enter...\n");
-                    getchar(); getchar();
+                    do{
+                        system("cls || clear");
+                        printf("\n=-----------------------------------------------=");
+                        printf("\n=                                               =");
+                        printf("\n=     T O T A L  A  P A G A R: %-4d kz          =",totalpag);
+                        printf("\n=-----------------------------------------------=");
+                        printf("\n=                                               =");
+                        if(totalpag > 0){
+                            //ABA DAS COMIDAS
+                            if (qtdFUnge > 0){
+                                printf("\n=  Funge com feijão  X  %-1dundds = %-4.0f  kz       =", qtdFUnge, qtdFUnge * 1200.0);
+                            }
+
+                            if (qtdarroz > 0){
+                                printf("\n=  Arroz com frango  X  %-1dundds = %-4.0f  kz       =", qtdarroz, qtdarroz * 1800.0);
+                            }
+                            if (qtdcalulu > 0){
+                                printf("\n=  Calulu de Peixe   X  %-1dundds = %-4.0f  kz       =", qtdcalulu, qtdcalulu * 2000.0);
+                            }
+                            if (qtdsandes > 0){
+                                printf("\n=  Sandes Mista      X  %-1dundds = %-4.0f  kz       =", qtdsandes, qtdsandes * 800.0);
+                            }
+                            //ABA DAS BEBIDAS
+                            if (qtdsumo > 0){
+                                printf("\n=  Sumo              X  %-1dundds = %-4.0f  kz       =", qtdsumo, qtdsumo * 400.0);
+                            }
+                            if (qtdagua > 0){
+                                printf("\n=  Água              X  %-1dundds = %-4.0f  kz       =", qtdagua, qtdagua * 200.0);
+                            }
+                            if (qtdrefri > 0){
+                                printf("\n=  Refrigerante      X  %-1dundds = %-4.0f  kz       =", qtdrefri, qtdrefri * 500.0);
+                            }
+                        }
+
+                        printf("\n=                                               =");
+                        printf("\n=  1- Cash                                      =");
+                        printf("\n=  2- TPA                                       =");
+                        printf("\n=  3- Voltar                                    =");
+                        printf("\n=                                               =");
+                        printf("\n------------------------------------------------\n");
+                        printf(": ");
+                        scanf("%d",&metodopag);
+
+                        if(metodopag == 1){
+                            // 1. Escolha do tipo de cliente (com opção 0 para cancelar)
+                            do{
+                                printf("\n::::::::::::::::::\n");
+                                printf("1 - Aluno \n");
+                                printf("2 - Cliente normal \n");
+                                printf("0 - Cancelar\n");
+                                printf("Opção: ");
+                                scanf("%d", &tipoCliente);
+
+                                if (tipoCliente != 1 && tipoCliente != 2 && tipoCliente != 0) {
+                                    printf("\nOpção inválida! Digite 1, 2 ou 0 para cancelar.\n");
+                                }
+                            } while (tipoCliente != 1 && tipoCliente != 2 && tipoCliente != 0);
+
+                            // Se digitou 0, volta para o menu de pagamento (Cash / TPA / Voltar)
+                            if (tipoCliente == 0) {
+                                continue;
+                            }
+
+                            // 2. Cálculo do desconto
+                            if (tipoCliente == 1) {
+                                desconto = totalpag * 0.10; // 10%
+                            } else {
+                                desconto = totalpag * 0.03; // 3%
+                            } 
+                            valorFinal = totalpag - desconto;
+
+                            // 3. Mostra o valor com desconto antes de pedir o dinheiro
+                            printf("\nTotal a pagar: %d kz", valorFinal);
+                            printf("\nValor entregue pelo cliente (kz): ");
+                            scanf("%d", &valorEntregue);
+
+                            // 4. Validação do pagamento e recibo
+                            if(valorEntregue >= valorFinal){
+                                troco = valorEntregue - valorFinal;
+
+                                printf("\n=================================================");
+                                printf("\n=  PAGAMENTO CONCLUÍDO COM SUCESSO!             =");
+                                printf("\n=                                               =");
+                                printf("\n=  Total         : %-4d kz                      =", totalpag);
+                                printf("\n=  Desconto      : %-4d kz                      =", desconto);
+                                printf("\n=  Entregue      : %-4d kz                      =", valorEntregue);
+                                printf("\n=  Troco         : %-4d kz                      =", troco);
+                                printf("\n=                                               =");
+                                printf("\n=================================================\n");
+
+                                // Zera o carrinho para o próximo cliente
+                                qtdFUnge = 0; qtdarroz = 0; qtdcalulu = 0; qtdsandes = 0;
+                                qtdsumo = 0; qtdagua = 0; qtdrefri = 0;
+                                totalpag = 0;
+
+                                printf("\nCarregar Enter para voltar ao menu...\n");
+                                getchar(); getchar();
+                                metodopag = 3;
+                                rp2 = 3; // Sai direto para o Menu Principal
+                                break;
+                            } else {
+                                printf("\nValor insuficiente! Faltam %d kz.\n", valorFinal - valorEntregue);
+                                printf("\nCarregar Enter...\n");
+                                getchar(); getchar();
+                            }
+                        }
+                        
+                    }while(metodopag != 3);
                 }
+                
             }while(rp2 != 3);
         }
         else if (respo == 3){
 //            system("cls || clear");
             //Painel Stock Disponível
-            int a;
+
             do{
                 printf("\n-----------------------------------------------------");
                 printf("\n=          S T O C K   D I S P O N Í V E L          =");
