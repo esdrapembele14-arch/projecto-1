@@ -492,17 +492,77 @@ int main(){
                                 printf("\nCarregar Enter...\n");
                                 getchar(); getchar();
                             }
+                        }else if(metodopag == 2){
+                            do{
+                                printf("\n::::::::::::::::::\n");
+                                printf("1 - Aluno \n");
+                                printf("2 - Cliente normal \n");
+                                printf("0 - Cancelar\n");
+                                printf("Opção: ");
+                                scanf("%d", &tipoCliente);
+
+                                if (tipoCliente != 1 && tipoCliente != 2 && tipoCliente != 0) {
+                                printf("\nOpção inválida! Digite 1, 2 ou 0 para cancelar.\n");
+                                }
+                            } while (tipoCliente != 1 && tipoCliente != 2 && tipoCliente != 0);
+
+                            // Se digitou 0, volta para o menu de pagamento (Cash / TPA / Voltar)
+                                if (tipoCliente == 0) {
+                                continue;
+                                }
+                            // 2. Cálculo do desconto
+                                if (tipoCliente == 1) {
+                                desconto = totalpag * 0.10; // 10%
+                                } else {
+                                desconto = totalpag * 0.03; // 3%
+                                } 
+                            valorFinal = totalpag - desconto;
+
+                            int PIN, tentativas = 0;
+
+                            printf("\nTOTAL A DEBITAR NO CARTÃO: %d kz\n", valorFinal);
+                            do{
+                                printf("Insira o PIN do TPA: ");
+                                scanf("%d", &PIN);
+                                if(PIN == 1234){
+                                    printf("\n=================================================");
+                                    printf("\n=  PAGAMENTO VIA TPA APROVADO!                  =");
+                                    printf("\n=                                               =");
+                                    printf("\n=  Total         : %-4d kz                    =", totalpag);
+                                    printf("\n=  Desconto      : %-4d kz                    =", desconto);
+                                    printf("\n=  Valor Debitado: %-4d kz                    =", valorFinal);
+                                    printf("\n=                                               =");
+                                    printf("\n=  VOLTE SEMPRE!                                =");
+                                    printf("\n=================================================\n");
+            
+                                    qtdFUnge = 0; qtdarroz = 0; qtdcalulu = 0; qtdsandes = 0;
+                                    qtdsumo = 0; qtdagua = 0; qtdrefri = 0;
+                                    totalpag = 0;
+            
+                                    printf("\nCarregar Enter para voltar ao menu...\n");
+                                    getchar(); getchar();
+                                    metodopag = 3;
+                                    rp2 = 3;
+                                    break;
+                                } else {
+                                        tentativas++;
+                                        if(tentativas < 3){
+                                        printf("\nPIN Incorreto! Tentativas restantes: %d\n", 3 - tentativas);
+                                        } else {
+                                        printf("\nOperação cancelada por excesso de tentativas!\n");
+                                        printf("\nCarregar Enter...\n");
+                                        getchar(); getchar();
+                                    }
+                                }
+                            }while(tentativas < 3);
                         }
-                        
                     }while(metodopag != 3);
                 }
                 
             }while(rp2 != 3);
-        }
-        else if (respo == 3){
-//            system("cls || clear");
-            //Painel Stock Disponível
+        }else if (respo == 3){
 
+            //Painel Stock Disponível
             do{
                 printf("\n-----------------------------------------------------");
                 printf("\n=          S T O C K   D I S P O N Í V E L          =");
