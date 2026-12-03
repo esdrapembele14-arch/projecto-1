@@ -564,6 +564,7 @@ int main(){
 
             //Painel Stock Disponível
             do{
+                system("cls || clear");
                 printf("\n-----------------------------------------------------");
                 printf("\n=          S T O C K   D I S P O N Í V E L          =");
                 printf("\n=---------------------------------------------------=");
@@ -577,6 +578,8 @@ int main(){
                 printf("\n=    Sumo             : %2d undds                    =", stockSumo);
                 printf("\n=    Água             : %2d undds                    =", stockAgua);
                 printf("\n=    Refrigerante     : %2d undds                    =", stockRefri);
+                printf("\n=                                                   =");
+                printf("\n=    0-voltar                                       =");
                 printf("\n-----------------------------------------------------\n");
                 printf("\n: ");
                 scanf("%d", &a);
